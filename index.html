@@ -10,7 +10,6 @@
   <header class="site-header">
     <nav class="nav">
       <a href="#hero">Головна</a>
-      <a href="#about">Про проєкт</a>
       <a href="#menu-table">Приклади</a>
     </nav>
   </header>
@@ -23,19 +22,14 @@
     </section>
 
     <article id="result-card" class="dessert-card" aria-live="polite">
-      <figure>
-        <img id="dessert-img" src="Ukraine_Kyiv Cake.jpg" alt="Київський торт">
-        <figcaption id="dessert-title">Київський торт (Україна)</figcaption>
+      <figure id="dessert-figure" hidden>
+        <img id="dessert-img" src="" alt="">
+        <figcaption id="dessert-title"></figcaption>
       </figure>
       <p id="dessert-desc">
-        Сьогодні ти — легенда, яка не потребує зайвих виправдань. Хрусткий горіховий характер, ніжний крем і впевненість у кожному кроці роблять тебе центром уваги. Ти вмієш тримати планку навіть у складні дні, дарувати свято без приводу та залишати по собі впізнаваний, теплий слід.
+        Натисни «Обрати десерт», щоб відкрити випадкове фото, підпис і короткий опис твого настрою.
       </p>
     </article>
-
-    <aside id="about" class="note">
-      <h2>Мета та функції сторінки</h2>
-      <p>Інтерактивний landing page знайомить з десертами різних країн і випадково підбирає «десерт дня» з фото, підписом та описом на 40–50 слів.</p>
-    </aside>
 
     <section id="menu-table">
       <h2>Кілька настроїв для прикладу</h2>
@@ -278,6 +272,7 @@
     ];
 
     const btn = document.getElementById("pick-dessert");
+    const figure = document.getElementById("dessert-figure");
     const img = document.getElementById("dessert-img");
     const title = document.getElementById("dessert-title");
     const desc = document.getElementById("dessert-desc");
@@ -295,6 +290,7 @@
       img.alt = item.title;
       title.textContent = item.title;
       desc.textContent = item.desc;
+      figure.hidden = false;
     });
   </script>
 </body>
