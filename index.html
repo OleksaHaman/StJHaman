@@ -278,6 +278,8 @@
     const desc = document.getElementById("dessert-desc");
     let lastIndex = -1;
 
+   const animations = ["anim-circle", "anim-rect", "anim-diamond", "anim-star"];
+
     btn.addEventListener("click", () => {
       let index = Math.floor(Math.random() * desserts.length);
       if (desserts.length > 1 && index === lastIndex) {
@@ -286,11 +288,17 @@
       lastIndex = index;
 
       const item = desserts[index];
+      const animClass = animations[Math.floor(Math.random() * animations.length)];
+
+      img.classList.remove(...animations);
       img.src = item.image;
       img.alt = item.title;
       title.textContent = item.title;
       desc.textContent = item.desc;
       figure.hidden = false;
+
+      void img.offsetWidth;
+      img.classList.add(animClass);
     });
   </script>
 </body>
